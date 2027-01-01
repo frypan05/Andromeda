@@ -14,6 +14,26 @@ all GitHub calls; you do the judgment: list names and repo assignments.
 Needs: a shell, Python 3.8+, network access to api.github.com, and either the
 `gh` CLI signed in with the `user` scope or a classic token in `GH_TOKEN`.
 
+## If only this file was pasted (no zip, no skill folder)
+
+A user may paste just this `skill.md` into the chat — no zip to unzip and
+nothing installed. That is enough: fetch the other files yourself with a
+tool call (web fetch / `gh` / `curl`) and save them into a local work folder
+(e.g. `~/.andromeda/skill/`), then run the Flow below against that copy.
+Tell the user you are doing this; don't ask them to install anything first.
+
+- Script (run this): https://github.com/frypan05/Andromeda/blob/main/andromeda.py
+  — raw: `https://raw.githubusercontent.com/frypan05/Andromeda/main/andromeda.py`
+- Naming/classification rules (read before classifying):
+  https://github.com/frypan05/Andromeda/blob/main/taxonomy.md
+  — raw: `https://raw.githubusercontent.com/frypan05/Andromeda/main/taxonomy.md`
+- Human docs (why trust it, manual fallback): https://github.com/frypan05/Andromeda/blob/main/README.md
+
+These fetched copies replace the local `scripts/andromeda.py` and
+`references/taxonomy.md` paths below. If `gh` or Python is missing, install
+it for the user first (e.g. `winget install --id GitHub.cli -e` on Windows)
+and start `gh auth login --web`; the user only approves once in the browser.
+
 ## Rules
 
 - Use only `scripts/andromeda.py` for GitHub. No browser automation, cookies,
